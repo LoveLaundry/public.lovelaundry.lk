@@ -88,13 +88,17 @@ const Partners = () => {
                                             object-cover
                                             transition-transform
                                             duration-500
-                                            group-hover:scale-105
+                                            group-hover:scale-108
                                         "
                                         style={{
                                             filter:
-                                                "sepia(0.16) saturate(1.07) contrast(1.02)",
+                                                "sepia(0.12) saturate(1.08) contrast(1.02)",
                                         }}
                                     />
+                                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-[11px] font-bold text-on-dark shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                                        <RiTimeLine className="h-3.5 w-3.5" />
+                                        {partner.years} {t("partnersYears")}
+                                    </div>
                                 </div>
                             ) : (
                                 <div className="flex h-44 items-center justify-center sm:h-52">
@@ -122,7 +126,7 @@ const Partners = () => {
                                     flex-col
                                     items-center
                                     justify-center
-                                    gap-1
+                                    gap-1.5
                                     px-4
                                     py-5
                                 "
@@ -131,10 +135,13 @@ const Partners = () => {
                                     className="
                                         font-display
                                         text-base
-                                        font-semibold
+                                        font-bold
                                         leading-snug
                                         tracking-tight
                                         text-ink
+                                        transition-colors
+                                        duration-200
+                                        group-hover:text-brand
                                         sm:text-[17px]
                                     "
                                 >
@@ -142,14 +149,16 @@ const Partners = () => {
                                 </div>
                                 <div
                                     className="
-                                        text-[11px]
+                                        flex
+                                        items-center
+                                        gap-1.5
+                                        text-[12px]
                                         font-semibold
-                                        uppercase
-                                        tracking-[0.16em]
                                         text-faint
                                     "
                                 >
-                                    {t("partnersYears")}
+                                    <RiMapPin2Line className="h-3.5 w-3.5 text-brand" />
+                                    {partner.location} · {partner.years} {t("partnersYears")}
                                 </div>
                             </div>
                         </button>

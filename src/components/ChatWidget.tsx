@@ -181,14 +181,14 @@ const ChatWidget = () => {
                     items-center
                     justify-center
                     rounded-full
-                    bg-[#E01E31]
-                    text-white
-                    shadow-[0_8px_28px_rgba(224,30,49,0.4)]
+                    bg-brand
+                    text-on-dark
+                    shadow-[0_8px_28px_rgba(var(--brand-rgb),0.45)]
                     transition-all
                     duration-300
                     hover:-translate-y-1
-                    hover:bg-[#C11324]
-                    hover:shadow-[0_12px_36px_rgba(224,30,49,0.5)]
+                    hover:bg-brand-dark
+                    hover:shadow-[0_14px_38px_rgba(var(--brand-rgb),0.6)]
                     sm:bottom-8
                     sm:right-8
                     sm:h-16
@@ -206,8 +206,8 @@ const ChatWidget = () => {
                 )}
                 {!isOpen && (
                     <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-40" />
-                        <span className="relative inline-flex h-3 w-3 rounded-full bg-white" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-on-dark opacity-60" />
+                        <span className="relative inline-flex h-3 w-3 rounded-full bg-on-dark" />
                     </span>
                 )}
             </button>
@@ -218,6 +218,7 @@ const ChatWidget = () => {
                     role="dialog"
                     aria-labelledby="love-laundry-chat-title"
                     className="
+                        anim-modal-in
                         fixed
                         bottom-24
                         right-4
@@ -229,9 +230,9 @@ const ChatWidget = () => {
                         overflow-hidden
                         rounded-2xl
                         border
-                        border-[#E5E5E5]
-                        bg-white
-                        shadow-[0_24px_64px_rgba(0,0,0,0.15)]
+                        border-line
+                        bg-surface
+                        shadow-[0_24px_64px_rgba(var(--shadow-rgb),0.25)]
                         sm:bottom-28
                         sm:right-6
                         md:bottom-32
@@ -242,18 +243,18 @@ const ChatWidget = () => {
                         maxHeight: "calc(100dvh - 160px)",
                     }}
                 >
-                    <div className="flex items-center gap-3 bg-[#E01E31] px-5 py-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
+                    <div className="flex items-center gap-3 bg-brand px-5 py-4 text-on-dark">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-on-dark/20">
                             {assignedAdmin ? (
-                                <RiUser3Line className="h-5 w-5 text-white" />
+                                <RiUser3Line className="h-5 w-5 text-on-dark" />
                             ) : (
-                                <RiRobot2Line className="h-5 w-5 text-white" />
+                                <RiRobot2Line className="h-5 w-5 text-on-dark" />
                             )}
                         </div>
                         <div className="flex-1">
                             <div
                                 id="love-laundry-chat-title"
-                                className="text-sm font-bold text-white"
+                                className="text-sm font-bold text-on-dark"
                             >
                                 {t("chatTitle")}
                             </div>
@@ -331,96 +332,96 @@ const ChatWidget = () => {
                                 type="button"
                                 onClick={() => handleQuickReply(label, value)}
                                 disabled={isTyping}
+                                    className="
+                                        shrink-0
+                                        rounded-full
+                                        border
+                                        border-line
+                                        bg-surface
+                                        px-3
+                                        py-1.5
+                                        text-[11px]
+                                        font-semibold
+                                        text-muted
+                                        transition-all
+                                        duration-200
+                                        hover:border-brand/40
+                                        hover:bg-brand-soft
+                                        hover:text-brand
+                                        disabled:cursor-not-allowed
+                                        disabled:opacity-50
+                                    "
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+
+                        <form
+                            className="flex items-center gap-2 border-t border-line bg-surface px-4 py-3"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                sendMessage(input);
+                            }}
+                        >
+                            <input
+                                ref={inputRef}
+                                aria-label={t("chatPlaceholder")}
+                                type="text"
+                                disabled={isTyping}
+                                value={input}
+                                onChange={(e) => {
+                                    setInput(e.target.value);
+                                    setSendError("");
+                                }}
+                                placeholder={t("chatPlaceholder")}
                                 className="
-                                    shrink-0
+                                    flex-1
                                     rounded-full
                                     border
-                                    border-[#E5E5E5]
-                                    bg-white
-                                    px-3
-                                    py-1.5
-                                    text-[11px]
-                                    font-semibold
-                                    text-[#404040]
+                                    border-line
+                                    bg-surface-muted
+                                    px-4
+                                    py-2.5
+                                    text-[13px]
+                                    text-ink
+                                    placeholder-faint
+                                    outline-none
+                                    transition-colors
+                                    duration-200
+                                    focus:border-brand/50
+                                    focus:bg-surface
+                                "
+                            />
+                            <button
+                                type="submit"
+                                aria-label={t("chatSend")}
+                                disabled={!input.trim() || isTyping}
+                                className="
+                                    flex
+                                    h-10
+                                    w-10
+                                    shrink-0
+                                    items-center
+                                    justify-center
+                                    rounded-full
+                                    bg-brand
+                                    text-on-dark
+                                    shadow-[0_4px_12px_rgba(var(--brand-rgb),0.3)]
                                     transition-all
                                     duration-200
-                                    hover:border-[#E01E31]/30
-                                    hover:bg-[#FEF2F2]
-                                    hover:text-[#E01E31]
+                                    hover:bg-brand-dark
                                     disabled:cursor-not-allowed
-                                    disabled:opacity-50
+                                    disabled:opacity-40
                                 "
                             >
-                                {label}
+                                <RiSendPlaneFill className="h-4 w-4" />
                             </button>
-                        ))}
-                    </div>
+                        </form>
 
-                    <form
-                        className="flex items-center gap-2 border-t border-[#E5E5E5] px-4 py-3"
-                        onSubmit={(event) => {
-                            event.preventDefault();
-                            sendMessage(input);
-                        }}
-                    >
-                        <input
-                            ref={inputRef}
-                            aria-label={t("chatPlaceholder")}
-                            type="text"
-                            disabled={isTyping}
-                            value={input}
-                            onChange={(e) => {
-                                setInput(e.target.value);
-                                setSendError("");
-                            }}
-                            placeholder={t("chatPlaceholder")}
-                            className="
-                                flex-1
-                                rounded-full
-                                border
-                                border-[#E5E5E5]
-                                bg-white
-                                px-4
-                                py-2.5
-                                text-[13px]
-                                text-[#000000]
-                                placeholder-[#A3A3A3]
-                                outline-none
-                                transition-colors
-                                duration-200
-                                focus:border-[#E01E31]/40
-                                focus:bg-white
-                            "
-                        />
-                        <button
-                            type="submit"
-                            aria-label={t("chatSend")}
-                            disabled={!input.trim() || isTyping}
-                            className="
-                                flex
-                                h-10
-                                w-10
-                                shrink-0
-                                items-center
-                                justify-center
-                                rounded-full
-                                bg-[#E01E31]
-                                text-white
-                                shadow-[0_4px_12px_rgba(224,30,49,0.25)]
-                                transition-all
-                                duration-200
-                                hover:bg-[#C11324]
-                                disabled:cursor-not-allowed
-                                disabled:opacity-40
-                            "
-                        >
-                            <RiSendPlaneFill className="h-4 w-4" />
-                        </button>
-                    </form>
-
-                    <div className="border-t border-[#E5E5E5] px-4 py-2 text-center text-[10px] text-[#A3A3A3]">
-                        {t("chatPowered")}
-                    </div>
+                        <div className="border-t border-line bg-surface px-4 py-2 text-center text-[10px] text-faint">
+                            {t("chatPowered")}
+                        </div>
                 </div>
             )}
         </>

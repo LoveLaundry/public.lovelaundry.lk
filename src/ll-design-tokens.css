@@ -21,35 +21,35 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  /* ── 1. The five base colours — the only literals in this system ──────── */
-  --ll-black: #000000;
+  /* ── 1. The base colours — Crimson Red identity ──────── */
+  --ll-black: #111111;
   --ll-white: #FFFFFF;
-  --ll-red: #FF0000;
-  --ll-green: #008000;
-  --ll-blue: var(--ll-black);
+  --ll-red: #BE123C;
+  --ll-green: #15803D;
+  --ll-blue: #BE123C;
 
-  /* ── 2. Semantic surfaces (tints of black/white only) ────────────── */
-  --bg: color-mix(in srgb, var(--ll-black) 4%, var(--ll-white));
+  /* ── 2. Semantic surfaces ────────────── */
+  --bg: #F5F5F4;
   --canvas: var(--bg);
-  --surface: var(--ll-white);
-  --surface-2: color-mix(in srgb, var(--ll-black) 6%, var(--ll-white));
-  --surface-3: color-mix(in srgb, var(--ll-black) 11%, var(--ll-white));
-  --surface-hover: color-mix(in srgb, var(--ll-blue) 6%, var(--ll-white));
-  --surface-sunken: color-mix(in srgb, var(--ll-black) 2%, var(--ll-white));
+  --surface: #FFFFFF;
+  --surface-2: color-mix(in srgb, var(--ll-black) 4%, var(--ll-white));
+  --surface-3: color-mix(in srgb, var(--ll-black) 8%, var(--ll-white));
+  --surface-hover: color-mix(in srgb, var(--ll-blue) 10%, var(--ll-white));
+  --surface-sunken: color-mix(in srgb, var(--ll-black) 2%, var(--bg));
 
-  --border: color-mix(in srgb, var(--ll-black) 14%, var(--ll-white));
-  --border-2: color-mix(in srgb, var(--ll-black) 24%, var(--ll-white));
-  --border-strong: color-mix(in srgb, var(--ll-black) 42%, var(--ll-white));
+  --border: color-mix(in srgb, var(--ll-black) 14%, transparent);
+  --border-2: color-mix(in srgb, var(--ll-black) 26%, transparent);
+  --border-strong: color-mix(in srgb, var(--ll-black) 44%, transparent);
   --line: var(--border);
   --line-strong: var(--border-strong);
 
   /* ── 3. Typography ────────────────────────────────────────────────────── */
-  --text-primary: var(--ll-black);
-  --text-secondary: color-mix(in srgb, var(--ll-black) 78%, var(--ll-white));
-  --text-tertiary: color-mix(in srgb, var(--ll-black) 62%, var(--ll-white));
-  --text-muted: color-mix(in srgb, var(--ll-black) 55%, var(--ll-white));
-  --text-faint: color-mix(in srgb, var(--ll-black) 40%, var(--ll-white));
-  --text-placeholder: color-mix(in srgb, var(--ll-black) 38%, var(--ll-white));
+  --text-primary: #111111;
+  --text-secondary: color-mix(in srgb, var(--ll-black) 92%, transparent);
+  --text-tertiary: color-mix(in srgb, var(--ll-black) 82%, transparent);
+  --text-muted: color-mix(in srgb, var(--ll-black) 72%, transparent);
+  --text-faint: color-mix(in srgb, var(--ll-black) 62%, transparent);
+  --text-placeholder: color-mix(in srgb, var(--ll-black) 62%, transparent);
   --ink: var(--text-primary);
   --ink-soft: var(--text-secondary);
   --ink-muted: var(--text-muted);
@@ -70,33 +70,48 @@
   --text-2xl: 20px;
   --text-3xl: 26px;
 
-  /* ── 4. Primary identity — black ─────────────────────────────────── */
-  --brand: var(--ll-blue);
-  --brand-dark: color-mix(in srgb, var(--ll-blue) 72%, var(--ll-black));
-  --brand-hover: var(--brand-dark);
-  --brand-active: color-mix(in srgb, var(--ll-blue) 55%, var(--ll-black));
-  --brand-soft: color-mix(in srgb, var(--ll-blue) 8%, var(--ll-white));
-  --brand-border: color-mix(in srgb, var(--ll-blue) 24%, var(--ll-white));
-  --brand-text: var(--ll-blue);
-  --brand-ring: color-mix(in srgb, var(--ll-blue) 22%, transparent);
+  /* ── 4. Primary identity — Crimson Red ─────────────────────────────────── */
+  --brand: #BE123C;
+  --brand-dark: #8E1230;
+  --brand-hover: color-mix(in srgb, #BE123C 82%, #111111);
+  --brand-active: color-mix(in srgb, #BE123C 65%, #111111);
+  --brand-soft: color-mix(in srgb, #BE123C 14%, #FFFFFF);
+  --brand-border: color-mix(in srgb, #BE123C 42%, transparent);
+  --brand-text: #8E1230;
+  --brand-ring: color-mix(in srgb, #BE123C 28%, transparent);
+  --brand-rgb: 190, 18, 60;
+  --brand-dark-rgb: 142, 18, 48;
+  --accent: #BE123C;
+  --accent-contrast: #FFFFFF;
+  --accent-text: #BE123C;
+  --accent-soft: color-mix(in srgb, #BE123C 14%, #FFFFFF);
+  --accent-border: color-mix(in srgb, #BE123C 42%, transparent);
+  --accent-rgb: 190, 18, 60;
+  --on-brand: #FFFFFF;
+  --on-dark: #FFFFFF;
+  --on-dark-surface: #BE123C;
 
-  /* ── 5. Status — green / red / black, never decorative ─────────────────── */
-  --success: var(--ll-green);
-  --success-text: var(--ll-green);
-  --success-soft: color-mix(in srgb, var(--ll-green) 9%, var(--ll-white));
-  --success-border: color-mix(in srgb, var(--ll-green) 26%, var(--ll-white));
+  /* ── 5. Status — green / red / amber ─────────────────── */
+  --success: #15803D;
+  --success-text: #166534;
+  --success-soft: color-mix(in srgb, #15803D 12%, #FFFFFF);
+  --success-border: color-mix(in srgb, #15803D 42%, transparent);
 
-  --danger: var(--ll-red);
-  --danger-text: var(--ll-red);
-  --danger-soft: color-mix(in srgb, var(--ll-red) 8%, var(--ll-white));
-  --danger-border: color-mix(in srgb, var(--ll-red) 26%, var(--ll-white));
+  --danger: #B91C1C;
+  --danger-text: #991B1B;
+  --danger-soft: color-mix(in srgb, #B91C1C 12%, #FFFFFF);
+  --danger-border: color-mix(in srgb, #B91C1C 42%, transparent);
 
-  --warning: var(--ll-red);
-  --warning-text: var(--ll-red);
-  --warning-soft: var(--danger-soft);
-  --warning-border: var(--danger-border);
+  --warning: #A16207;
+  --warning-text: #764A0A;
+  --warning-soft: color-mix(in srgb, #A16207 12%, #FFFFFF);
+  --warning-border: color-mix(in srgb, #A16207 42%, transparent);
 
-  --info: var(--ll-blue);
+  --info: #BE123C;
+  --info-text: #8E1230;
+  --info-soft: color-mix(in srgb, #BE123C 14%, #FFFFFF);
+  --info-border: color-mix(in srgb, #BE123C 42%, transparent);
+  --info-rgb: 190, 18, 60;
   --info-text: var(--ll-blue);
   --info-soft: var(--brand-soft);
   --info-border: var(--brand-border);
