@@ -8,7 +8,7 @@ if(ids.indexOf(t)<0){
   var legacy=localStorage.getItem('theme-preset');
   if(legacy==='dark'||legacy==='nightblue'||legacy==='contrast-dark'){t='dark';}
   else if(legacy==='light'||legacy==='contrast'||legacy==='ocean'||legacy==='forest'||legacy==='sepia'||legacy==='slate'){t='light';}
-  else{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+  else{t='light-crimson';}
 }
 var mode=t.indexOf('dark')===0?'dark':'light';
 var r=document.documentElement;

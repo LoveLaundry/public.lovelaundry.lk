@@ -7,7 +7,6 @@ import {
 } from "react-icons/ri";
 import type { ActionType } from "../../types/action";
 import { useLanguage } from "../../i18n";
-import { ThemeSwitcher } from "../../ll-theme";
 
 interface NavbarProps {
     actions: ActionType[];
@@ -107,7 +106,7 @@ const Navbar = ({ actions }: NavbarProps) => {
                         </div>
                     </button>
 
-                    <nav className="hidden items-center md:flex">
+                    <nav className="hidden items-center xl:flex">
                         <div className="flex items-center gap-0.5 lg:gap-1">
                             {actions.map((action) => {
                                 const isActive =
@@ -187,8 +186,6 @@ const Navbar = ({ actions }: NavbarProps) => {
                             <RiArrowRightLine className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
                         </button>
 
-                        <ThemeSwitcher compact className="ml-2 shrink-0 lg:ml-3" />
-
                         <div className="ml-2 flex items-center rounded-full border border-line bg-surface p-0.5 lg:ml-3">
                             <button
                                 type="button"
@@ -230,7 +227,7 @@ const Navbar = ({ actions }: NavbarProps) => {
                             hover:border-brand/30
                             hover:bg-brand-soft
                             hover:text-brand
-                            md:hidden
+                            xl:hidden
                         "
                         aria-controls="mobile-navigation"
                     >
@@ -249,7 +246,7 @@ const Navbar = ({ actions }: NavbarProps) => {
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
                                     onClick={() => setOpen(false)}
-                                    className="fixed inset-0 top-0 -z-10 bg-ink/20 backdrop-blur-[2px] md:hidden"
+                                    className="fixed inset-0 top-0 -z-10 bg-ink/20 backdrop-blur-[2px] xl:hidden"
                                 />
 
                                 <motion.div
@@ -285,7 +282,7 @@ const Navbar = ({ actions }: NavbarProps) => {
                                         bg-surface
                                         p-2
                                         shadow-[0_15px_40px_rgba(var(--shadow-rgb),0.12)]
-                                        md:hidden
+                                        xl:hidden
                                     "
                                 >
                                     <div className="p-1">
@@ -390,10 +387,6 @@ const Navbar = ({ actions }: NavbarProps) => {
                                     </div>
 
                                     <div className="my-1 h-px bg-surface-muted" />
-
-                                    <div className="px-2 py-1">
-                                        <ThemeSwitcher compact className="w-full" />
-                                    </div>
 
                                     <div className="p-1">
                                         <div className="flex items-center justify-center rounded-lg bg-surface-muted p-1">
