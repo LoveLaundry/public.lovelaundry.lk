@@ -142,13 +142,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const media = window.matchMedia?.('(prefers-color-scheme: dark)');
     if (!media) return;
-    const onChange = (event: MediaQueryListEvent) => {
+    const onChange = () => {
       let stored: string | null = null;
       try {
         stored = localStorage.getItem(THEME_STORAGE_KEY);
         if (!stored || IDS.indexOf(stored) < 0) stored = localStorage.getItem(LEGACY_KEY);
       } catch { /* ignore */ }
-      if (!stored || IDS.indexOf(stored) < 0) setThemeState(event.matches ? 'dark' : 'light');
+      if (!stored || IDS.indexOf(stored) < 0) setThemeState('light-crimson');
     };
     media.addEventListener?.('change', onChange);
     return () => media.removeEventListener?.('change', onChange);
