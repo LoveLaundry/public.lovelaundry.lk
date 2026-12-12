@@ -157,7 +157,7 @@ const ChatWidget = () => {
         if (msg.sender === "guest") {
             return (
                 <div key={msg.id} className="flex justify-end">
-                    <div className="max-w-[80%] whitespace-pre-line rounded-2xl rounded-br-md bg-[#E01E31] px-4 py-3 text-[13px] leading-relaxed text-white">
+                    <div className="max-w-[80%] whitespace-pre-line rounded-2xl rounded-br-md bg-(--ll-red) px-4 py-3 text-[13px] leading-relaxed text-white">
                         {msg.text}
                     </div>
                 </div>
@@ -166,11 +166,11 @@ const ChatWidget = () => {
         const isAdmin = msg.sender === "admin";
         return (
             <div key={msg.id} className="flex justify-start">
-                <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#E01E31]">
+                <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-(--danger-soft) text-(--ll-red)">
                     {isAdmin ? <RiUser3Line className="h-3.5 w-3.5" /> : <RiRobot2Line className="h-3.5 w-3.5" />}
                 </div>
-                <div className="max-w-[80%] whitespace-pre-line rounded-2xl rounded-bl-md bg-[#F5F5F5] px-4 py-3 text-[13px] leading-relaxed text-[#000000]">
-                    <p className="mb-0.5 text-[10px] font-semibold text-[#737373]">
+                <div className="max-w-[80%] whitespace-pre-line rounded-2xl rounded-bl-md bg-(--surface-sunken) px-4 py-3 text-[13px] leading-relaxed text-(--text-primary)">
+                    <p className="mb-0.5 text-[10px] font-semibold text-(--text-muted)">
                         {isAdmin ? `Admin ${msg.senderName ?? ""}`.trim() : "Love Laundry Bot"}
                     </p>
                     {msg.text}
@@ -276,7 +276,7 @@ const ChatWidget = () => {
                                 {t("chatTitle")}
                             </div>
                             <div className="flex items-center gap-1.5 text-[11px] text-white/80">
-                                <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-(--success)" />
                                 {assignedAdmin
                                     ? `Chatting with ${assignedAdmin}`
                                     : t("chatOnline")}
@@ -295,14 +295,14 @@ const ChatWidget = () => {
                     {(offline || chatDown) && (
                         <p
                             role="status"
-                            className="border-b border-[#E5E5E5] bg-[#FFF7ED] px-4 py-2 text-center text-[11px] font-medium text-[#9A3412]"
+                            className="border-b border-(--border) bg-(--warning-soft) px-4 py-2 text-center text-[11px] font-medium text-(--warning-text)"
                         >
                             {offline ? t("chatOffline") : t("chatUnavailable")}
                         </p>
                     )}
 
                     {assignedAdmin && (
-                        <div className="bg-[#FEF2F2] px-5 py-2 text-center text-[11px] font-medium text-[#E01E31]">
+                        <div className="bg-(--danger-soft) px-5 py-2 text-center text-[11px] font-medium text-(--ll-red)">
                             You're now chatting with {assignedAdmin} from Love Laundry.
                         </div>
                     )}
@@ -314,10 +314,10 @@ const ChatWidget = () => {
                     >
                         {messages.length === 0 ? (
                             <div className="flex justify-start">
-                                <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#E01E31]">
+                                <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-(--danger-soft) text-(--ll-red)">
                                     <RiRobot2Line className="h-3.5 w-3.5" />
                                 </div>
-                                <div className="max-w-[80%] whitespace-pre-line rounded-2xl rounded-bl-md bg-[#F5F5F5] px-4 py-3 text-[13px] leading-relaxed text-[#000000]">
+                                <div className="max-w-[80%] whitespace-pre-line rounded-2xl rounded-bl-md bg-(--surface-sunken) px-4 py-3 text-[13px] leading-relaxed text-(--text-primary)">
                                     {t("chatWelcome")}
                                 </div>
                             </div>
@@ -327,13 +327,13 @@ const ChatWidget = () => {
 
                         {isTyping && (
                             <div className="flex justify-start">
-                                <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-[#E01E31]">
+                                <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-(--danger-soft) text-(--ll-red)">
                                     <RiRobot2Line className="h-3.5 w-3.5" />
                                 </div>
-                                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-[#F5F5F5] px-4 py-3">
-                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#737373]" style={{ animationDelay: "0ms" }} />
-                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#737373]" style={{ animationDelay: "150ms" }} />
-                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#737373]" style={{ animationDelay: "300ms" }} />
+                                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-(--surface-sunken) px-4 py-3">
+                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-(--text-muted)" style={{ animationDelay: "0ms" }} />
+                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-(--text-muted)" style={{ animationDelay: "150ms" }} />
+                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-(--text-muted)" style={{ animationDelay: "300ms" }} />
                                 </div>
                             </div>
                         )}
@@ -341,12 +341,12 @@ const ChatWidget = () => {
                     </div>
 
                     {sendError && (
-                        <p role="alert" className="border-t border-[#E5E5E5] px-4 py-2 text-xs text-[#C11324]">
+                        <p role="alert" className="border-t border-(--border) px-4 py-2 text-xs text-(--danger-text)">
                             {sendError}
                         </p>
                     )}
 
-                    <div className="flex gap-2 overflow-x-auto border-t border-[#E5E5E5] px-4 py-2.5">
+                    <div className="flex gap-2 overflow-x-auto border-t border-(--border) px-4 py-2.5">
                         {[
                             { value: "Services", label: t("chatQuickServices") },
                             { value: "Pricing", label: t("chatQuickPricing") },
