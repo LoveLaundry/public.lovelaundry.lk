@@ -39,7 +39,7 @@ const Hero = () => {
         },
         {
             icon: RiTimeFill,
-            value: "3+",
+            value: "5+",
             label: t("heroStatConvenience"),
         },
     ];

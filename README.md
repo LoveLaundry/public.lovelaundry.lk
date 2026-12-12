@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# Love Laundry
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Official web application for **Love Laundry** — Hotel Linen Care, Commercial Laundry & Drop-off Points in Sri Lanka.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Theme System**: Crimson Red brand identity with WCAG AA compliant light & dark modes.
+- **Bilingual Support**: English & Sinhala (`en` / `sin`) with instant runtime language switching.
+- **Interactive UI & Motion**:
+  - Parallax depth and GSAP scroll triggers
+  - 3D perspective hover cards (`data-tilt`) & magnetic cursor attraction (`data-magnetic`)
+  - Smooth scroll progress bar and ambient spotlight
+  - Interactive map integration for drop-off locations
+- **Tech Stack**: React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, GSAP, Lucide/Remix Icons.
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Install dependencies
+npm install
 
-## Expanding the Oxlint configuration
+# Start local dev server
+npm run dev
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+# Run test suite
+npm test
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# Build for production
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

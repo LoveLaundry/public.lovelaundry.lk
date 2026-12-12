@@ -37,7 +37,7 @@ const SectionHeader = ({
                         gap-2.5
                         rounded-full
                         border
-                        border-brand/20
+                        border-brand/25
                         ${pillBg}
                         px-4
                         py-1.5
@@ -46,9 +46,14 @@ const SectionHeader = ({
                         uppercase
                         tracking-[0.18em]
                         text-brand
+                        shadow-[0_2px_12px_rgba(var(--brand-rgb),0.12)]
                         sm:text-xs
                     `}
                 >
+                    <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75"></span>
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-brand"></span>
+                    </span>
                     {badge}
                 </span>
 
@@ -107,7 +112,7 @@ const SectionHeader = ({
             >
                 <span
                     aria-hidden="true"
-                    className="h-[3px] w-10 rounded-full bg-brand shadow-[0_0_8px_rgba(var(--brand-rgb),0.4)]"
+                    className="h-[3px] w-10 rounded-full bg-brand shadow-[0_0_10px_rgba(var(--brand-rgb),0.6)]"
                 />
 
                 {badge}

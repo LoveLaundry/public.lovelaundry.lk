@@ -14,10 +14,20 @@ interface NavbarProps {
 
 const Navbar = ({ actions }: NavbarProps) => {
     const [open, setOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const { t, lang, setLang } = useLanguage();
     const [activeSection, setActiveSection] = useState(
         actions[0]?.id ?? "home"
     );
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 20);
+        };
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     const scrollTo = (id: string) => {
         const section = document.getElementById(id);
@@ -78,9 +88,13 @@ const Navbar = ({ actions }: NavbarProps) => {
     }, [actions]);
 
     return (
-        <header className="fixed inset-x-0 top-0 z-50">
+        <header className="fixed inset-x-0 top-0 z-50 transition-all duration-300">
             <div className="mx-auto w-full max-w-[1440px] px-3 pt-3 sm:px-4 sm:pt-4 lg:px-6">
-                <div className="relative flex min-h-[60px] items-center justify-between rounded-full border border-line bg-surface px-3 shadow-[0_4px_20px_rgba(var(--shadow-rgb),0.08)] sm:min-h-[64px] sm:px-4 md:px-5 lg:min-h-[68px]">
+                <div className={`relative flex min-h-[60px] items-center justify-between rounded-full border px-3 transition-all duration-300 sm:min-h-[64px] sm:px-4 md:px-5 lg:min-h-[68px] ${
+                    scrolled
+                        ? "border-brand/25 bg-surface/90 shadow-[0_10px_35px_rgba(var(--shadow-rgb),0.14)] backdrop-blur-md"
+                        : "border-line bg-surface/95 shadow-[0_4px_20px_rgba(var(--shadow-rgb),0.08)] backdrop-blur-sm"
+                }`}>
 
                     <button
                         type="button"

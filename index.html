@@ -2,18 +2,16 @@
 <html lang="en">
   <head>
     <script>(function(){try{
-var ids=['light','dark','light-crimson','dark-crimson','light-ember','dark-ember','light-amber','dark-amber','light-gold','dark-gold','light-lime','dark-lime','light-emerald','dark-emerald','light-forest','dark-forest','light-teal','dark-teal','light-rose','dark-rose'];
+var ids=['light-crimson','dark-crimson','light','dark','light-ember','dark-ember','light-amber','dark-amber','light-gold','dark-gold','light-lime','dark-lime','light-emerald','dark-emerald','light-forest','dark-forest','light-teal','dark-teal','light-rose','dark-rose'];
 var t=localStorage.getItem('lovelaundry-theme');
-if(ids.indexOf(t)<0){
-  var legacy=localStorage.getItem('theme-preset');
-  if(legacy==='dark'||legacy==='nightblue'||legacy==='contrast-dark'){t='dark';}
-  else if(legacy==='light'||legacy==='contrast'||legacy==='ocean'||legacy==='forest'||legacy==='sepia'||legacy==='slate'){t='light';}
-  else{t='light-crimson';}
+if(!t || ids.indexOf(t)<0 || t==='light' || t==='dark'){
+  var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  t = isDark ? 'dark-crimson' : 'light-crimson';
 }
 var mode=t.indexOf('dark')===0?'dark':'light';
 var r=document.documentElement;
 r.setAttribute('data-theme',t);r.style.colorScheme=mode;r.classList.toggle('dark',mode==='dark');
-}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+}catch(e){document.documentElement.setAttribute('data-theme','light-crimson')}})();</script>
     
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/src/assets/icon.png" />
@@ -22,7 +20,7 @@ r.setAttribute('data-theme',t);r.style.colorScheme=mode;r.classList.toggle('dark
       name="description"
       content="Love Laundry — hotel linen collection and delivery, plus counter and partner-shop drop-off for the public in Chilaw, Sri Lanka."
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#BE123C" />
     <title>Love Laundry | Hotel Linen Care &amp; Drop-off Points</title>
   </head>
   <body>
