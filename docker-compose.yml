@@ -1,6 +1,10 @@
+name: public-lovelaundry
+
 services:
   web:
     build: .
+    image: lovelaundry-public-web:latest
+    container_name: public-web
     ports:
-      - "80:80"
+      - "127.0.0.1:${HTTP_PORT:-80}:80"
     restart: unless-stopped
