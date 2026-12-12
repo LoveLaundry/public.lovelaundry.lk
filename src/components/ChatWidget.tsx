@@ -29,6 +29,10 @@ const ChatWidget = () => {
     const [isTyping, setIsTyping] = useState(false);
     const [assignedAdmin, setAssignedAdmin] = useState<string | null>(null);
     const [sendError, setSendError] = useState("");
+    const [offline, setOffline] = useState(() =>
+        typeof navigator === "undefined" ? false : !navigator.onLine,
+    );
+    const [chatDown, setChatDown] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -45,6 +49,16 @@ const ChatWidget = () => {
         getChatIds();
     }, []);
 
+    useEffect(() => {
+        const update = () => setOffline(!navigator.onLine);
+        window.addEventListener("online", update);
+        window.addEventListener("offline", update);
+        return () => {
+            window.removeEventListener("online", update);
+            window.removeEventListener("offline", update);
+        };
+    }, []);
+
     // Poll the conversation for admin replies / takeover status while open.
     useEffect(() => {
         if (!isOpen) return;
@@ -54,6 +68,7 @@ const ChatWidget = () => {
             try {
                 const state = await fetchConversation(conversationId, guestId);
                 if (!active) return;
+                setChatDown(false);
                 setMessages(
                     state.messages.map((m: ServerMessage) => ({
                         id: m.id,
@@ -64,7 +79,9 @@ const ChatWidget = () => {
                 );
                 setAssignedAdmin(state.assigned_admin_name);
             } catch {
-                // Keep whatever we have; ignore transient network errors.
+                // Keep whatever we have; surface a persistent-failure banner
+                // instead of silently looking live when the API is down.
+                if (active) setChatDown(true);
             }
         };
         poll();
@@ -274,6 +291,15 @@ const ChatWidget = () => {
                             <RiCloseLine className="h-5 w-5" />
                         </button>
                     </div>
+
+                    {(offline || chatDown) && (
+                        <p
+                            role="status"
+                            className="border-b border-[#E5E5E5] bg-[#FFF7ED] px-4 py-2 text-center text-[11px] font-medium text-[#9A3412]"
+                        >
+                            {offline ? t("chatOffline") : t("chatUnavailable")}
+                        </p>
+                    )}
 
                     {assignedAdmin && (
                         <div className="bg-[#FEF2F2] px-5 py-2 text-center text-[11px] font-medium text-[#E01E31]">

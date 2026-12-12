@@ -247,6 +247,8 @@ const en = {
     chatSend: "Send message",
     chatConversation: "Chat conversation",
     chatSendFailed: "Your message wasn't sent. Please try again.",
+    chatOffline: "You're offline. Chat will reconnect when your connection returns.",
+    chatUnavailable: "Chat is unavailable right now. Please try again later or call us.",
     chatPowered: "Powered by Love Laundry",
     chatWelcome:
         "Hi there! I'm the Love Laundry assistant. We collect and deliver hotel linens, handle clothes handed in at our counter and partner shops, and return them to the same shop. Ask me about services, locations or hours.",

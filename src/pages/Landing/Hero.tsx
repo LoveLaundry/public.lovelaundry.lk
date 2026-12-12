@@ -2,6 +2,7 @@ import { useLanguage } from "../../i18n";
 import { useReveal } from "../../hooks/useReveal";
 import heroVideo from "../../assets/videos/web.mp4";
 import { useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
     RiArrowRightLine,
     RiArrowDownLine,
@@ -15,6 +16,22 @@ const Hero = () => {
     const { t } = useLanguage();
     const prefersReducedMotion = useReducedMotion();
     const textRef = useReveal<HTMLDivElement>({ y: 28, stagger: 0.09 });
+
+    // The hero video is ~750 kB. On constrained connections (Save-Data, 2g/3g)
+    // or small screens it stays a poster image instead of autoplaying.
+    const [constrained, setConstrained] = useState(false);
+    useEffect(() => {
+        const nav = navigator as Navigator & {
+            connection?: { saveData?: boolean; effectiveType?: string };
+        };
+        const connection = nav.connection;
+        const metered =
+            Boolean(connection?.saveData) ||
+            ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+        const smallScreen = window.matchMedia("(max-width: 767px)").matches;
+        setConstrained(metered || smallScreen);
+    }, []);
+    const videoAllowed = !prefersReducedMotion && !constrained;
 
     const scrollTo = (id: string) => {
         const element = document.getElementById(id);
@@ -69,11 +86,11 @@ const Hero = () => {
             <video
                 aria-hidden="true"
                 data-parallax="0.06"
-                autoPlay={!prefersReducedMotion}
+                autoPlay={videoAllowed}
                 muted
                 loop
                 playsInline
-                preload={prefersReducedMotion ? "none" : "metadata"}
+                preload={videoAllowed ? "metadata" : "none"}
                 poster="./assets/images/love-laundry-hero.png"
                 className="
                     pointer-events-none
