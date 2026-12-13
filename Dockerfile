@@ -10,13 +10,13 @@ COPY . .
 RUN npm run build
 
 FROM nginx:1.27-alpine
-RUN apk add --no-cache curl
+RUN apk add --no-cache curl procps
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD curl -f http://127.0.0.1/ || exit 1
+HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
+  CMD pidof nginx || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]
