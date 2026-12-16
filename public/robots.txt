@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://public.lovelaundry.lk/sitemap.xml
