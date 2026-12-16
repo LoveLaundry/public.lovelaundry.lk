@@ -67,7 +67,7 @@ const BookingBanner = () => {
 
                     <div>
                         <div className="flex items-center justify-center gap-2 sm:justify-start">
-                            <h3
+                            <h2
                                 className="
                                     font-display
                                     text-xl
@@ -78,7 +78,7 @@ const BookingBanner = () => {
                                 "
                             >
                                 {t("bookTitle")}
-                            </h3>
+                            </h2>
                         </div>
 
                         <p className="mt-1.5 text-sm text-on-dark/85 sm:text-base">
