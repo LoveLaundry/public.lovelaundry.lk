@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 
 const css = readFileSync(new URL('../src/ll-design-tokens.css', import.meta.url), 'utf8')
 const themeSource = readFileSync(new URL('../src/ll-theme.tsx', import.meta.url), 'utf8')
+const appCss = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
 const themeIds = [...themeSource.matchAll(/\bid: '([^']+)'/g)].map((match) => match[1])
 const swatches = [
@@ -103,4 +104,9 @@ test('active navigation contrast is at least 4.5:1 in every theme', () => {
     minimum = Math.min(minimum, ratio)
   }
   assert.ok(minimum >= 4.5, `weakest theme contrast ${minimum.toFixed(2)}:1 is below 4.5:1`)
+})
+
+test('Sinhala typography keeps its font size and gains script-appropriate line height', () => {
+  assert.doesNotMatch(appCss, /html\.lang-sin\s*\{\s*font-size:\s*0\.85em/)
+  assert.match(appCss, /html\.lang-sin body\s*\{\s*line-height:\s*1\.75;/)
 })

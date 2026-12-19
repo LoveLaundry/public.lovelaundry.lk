@@ -60,10 +60,8 @@
     scroll-padding-top: 6rem;
   }
 
-  /* Sinhala renders with a taller fallback font; scale the root down so it
-     visually matches the English (Cabin) metrics. */
-  html.lang-sin {
-    font-size: 0.85em;
+  html.lang-sin body {
+    line-height: 1.75;
   }
 
   body {
